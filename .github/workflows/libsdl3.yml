@@ -39,7 +39,7 @@ jobs:
       - name: Upload generated files
         uses: actions/upload-artifact@v7
         with:
-          name: libsdl3-arm64-linux-gnu
+          name: step-libsdl3-arm64-linux-gnu
           path: build/*
   build:
     #environment:
@@ -61,10 +61,8 @@ jobs:
       - name: Fetch the artefact for arm64-linux-gnu
         uses: actions/download-artifact@v8
         with:
-          name: libsdl3-arm64-linux-gnu
-          path: artifact
-      - name: Decompress artefacts
-        run: "./shx bulkUnzip"
+          name: step-libsdl3-arm64-linux-gnu
+          path: build
       - name: Build for linux-amd64-gnu
         run: "bash target/libsdl3.sh linux Linux amd64 x86_64 gnu"
         continue-on-error: true

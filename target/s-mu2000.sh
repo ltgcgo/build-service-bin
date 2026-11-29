@@ -20,6 +20,16 @@ function build_triple {
 	local abi=$5
 	local tripleLTGC="${archLTGC}-${os}-${abi}"
 	local tripleLLVM="${archLLVM}-${os}-${abi}"
+	local archOpti=""
+
+	case "$archLTGC" in
+		amd64)
+			archOpti="-mcpu=x86_64_v2"
+			;;
+		arm64)
+			archOpti="-mcpu=generic+v8_2a"
+			;;
+	esac
 
 	rm -rf "dist-${tripleLTGC}" 2>/dev/null
 	rm -rf "tree-${tripleLTGC}" 2>/dev/null
@@ -43,8 +53,8 @@ function build_triple {
 
 	#CC="zig cc -target ${tripleLLVM}" \
 	#CXX="zig c++ -target ${tripleLLVM}" \
-	CC="zig cc" \
-	CXX="zig c++" \
+	CC="zig cc ${archOpti}" \
+	CXX="zig c++ ${archOpti}" \
 	cmake -S . -B "dist-${tripleLTGC}" \
 		-DCMAKE_ASM_COMPILER="$(command -v zig)" \
 		-DCMAKE_ASM_COMPILER_ARG1="cc -target ${tripleLLVM}" \
@@ -54,10 +64,11 @@ function build_triple {
 	cmake --build "dist-${tripleLTGC}" --target gui --parallel
 	cmake --build "dist-${tripleLTGC}" --target S-MU2000-vst3 S-MU2000-clap --parallel
 
+	cp -r "${DEP_SDL_ROOT}/lib" "dist-${tripleLTGC}"
 	cd "dist-${tripleLTGC}"
 	tree .
-	zip -r7 "../dist/smu2000-gui-${tripleLTGC}.zip" "gui" "libsmu2000_core.a"
-	zip -r7 "../dist/smu2000-plugins-${tripleLTGC}.zip" "S-MU2000.clap" "S-MU2000.vst3" "libsmu2000_core.a"
+	zip -r7 "../dist/smu2000-gui-${tripleLTGC}.zip" "lib" "gui" "libsmu2000_core.a"
+	zip -r7 "../dist/smu2000-plugins-${tripleLTGC}.zip" "lib" "S-MU2000.clap" "S-MU2000.vst3" "libsmu2000_core.a"
 	ls -lh "../dist/smu2000-${tripleLTGC}.zip"
 	cd ..
 }

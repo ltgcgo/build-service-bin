@@ -14,6 +14,8 @@ This is a list of binaries having compilation offloaded elsewhere.
 ## Compiled binaries
 ### `libsdl3-dev`
 The feature set matches the development package in Debian stable, with PipeWire and Wayland support explicitly removed.
+- [Linux glibc `amd64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-libsdl3/libsdl3-amd64-linux-gnu.zip)
+- [Linux glibc `arm64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-libsdl3/libsdl3-arm64-linux-gnu.zip)
 
 ### Txiki.js
 FFI support is currently absent.

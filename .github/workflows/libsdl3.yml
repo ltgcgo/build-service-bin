@@ -24,11 +24,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build-linux-arm64-gnu:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: latest
+      - name: Build for linux-arm64-gnu
+        run: "bash target/libsdl3.sh linux Linux arm64 aarch64 gnu"
+        continue-on-error: true
+      - name: Upload generated files
+        uses: actions/upload-artifact@v7
+        with:
+          name: libsdl3-arm64-linux-gnu
+          path: build/*
   build:
     #environment:
       #name: github-pages
       #url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    needs: build-linux-arm64-gnu
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,6 +58,13 @@ jobs:
         uses: mlugg/setup-zig@v2
         with:
           version: latest
+      - name: Fetch the artefact for arm64-linux-gnu
+        uses: actions/download-artifact@v8
+        with:
+          name: libsdl3-arm64-linux-gnu
+          path: artifact
+      - name: Decompress artefacts
+        run: "./shx bulkUnzip"
       - name: Build for linux-amd64-gnu
         run: "bash target/libsdl3.sh linux Linux amd64 x86_64 gnu"
         continue-on-error: true
@@ -64,8 +89,6 @@ jobs:
       #- name: Build for windows-arm64-msvc
         #run: "bash target/libsdl3.sh windows Windows arm64 aarch64 msvc"
         #continue-on-error: true
-      - name: Finalise built artefacts
-        run: "./shx post"
       - name: Update the release
         uses: ncipollo/release-action@v1
         env:

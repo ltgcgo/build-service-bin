@@ -1,0 +1,105 @@
+name: Build S-MU2000 (tarboh)
+
+on:
+  push:
+    branches:
+      - "main"
+    paths:
+      - ".github/workflows/s-mu2000.yml"
+      - "sh/**"
+      - "target/s-mu2000.sh"
+
+  workflow_dispatch:
+
+  schedule:
+    - cron: "30 4 * * 6"
+
+permissions:
+  contents: write
+  #pages: write
+  id-token: write
+
+concurrency:
+  group: "build-s-mu2000"
+  cancel-in-progress: false
+
+jobs:
+  build-linux-arm64-gnu:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: latest
+      - name: Build for linux-arm64-gnu
+        run: "bash target/s-mu2000.sh linux Linux arm64 aarch64 gnu"
+        continue-on-error: true
+      - name: Upload generated files
+        uses: actions/upload-artifact@v7
+        with:
+          name: step-s-mu2000-arm64-linux-gnu
+          path: build/*
+  build:
+    #environment:
+      #name: github-pages
+      #url: ${{ steps.deployment.outputs.page_url }}
+    needs: build-linux-arm64-gnu
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      #- name: Setup Nix
+        #uses: cachix/install-nix-action@v31
+        #with:
+          #nix_path: nixpkgs=channel:nixos-unstable
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: latest
+      - name: Fetch the artefact for arm64-linux-gnu
+        uses: actions/download-artifact@v8
+        with:
+          name: step-s-mu2000-arm64-linux-gnu
+          path: build
+      - name: Build for linux-amd64-gnu
+        run: "bash target/s-mu2000.sh linux Linux amd64 x86_64 gnu"
+        continue-on-error: true
+      #- name: Build for linux-amd64-musl
+        #run: "bash target/s-mu2000.sh linux Linux amd64 x86_64 musl"
+        #continue-on-error: true
+      #- name: Build for linux-arm64-gnu
+        #run: "bash target/s-mu2000.sh linux Linux arm64 aarch64 gnu"
+        #continue-on-error: true
+      #- name: Build for linux-arm64-musl
+        #run: "bash target/s-mu2000.sh linux Linux arm64 aarch64 musl"
+        #continue-on-error: true
+      #- name: Build for linux-riscv64-gnu
+        #run: "bash target/s-mu2000.sh linux Linux riscv64 riscv64 gnu"
+        #continue-on-error: true
+      #- name: Build for linux-riscv64-musl
+        #run: "bash target/s-mu2000.sh linux Linux riscv64 riscv64 musl"
+        #continue-on-error: true
+      #- name: Build for windows-amd64-msvc
+        #run: "bash target/s-mu2000.sh windows Windows amd64 x86_64 msvc"
+        #continue-on-error: true
+      #- name: Build for windows-arm64-msvc
+        #run: "bash target/s-mu2000.sh windows Windows arm64 aarch64 msvc"
+        #continue-on-error: true
+      - name: Update the release
+        uses: ncipollo/release-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          artifacts: "build/*"
+          allowUpdates: true
+          artifactErrorsFailBuild: true
+          makeLatest: false
+          prerelease: true
+          removeArtifacts: true
+          replacesArtifacts: true
+          name: "s-mu2000"
+          tag: "build-s-mu2000"
+      - name: Prevent retracted GitHub releases
+        run: git push --force origin "$GITHUB_SHA:refs/heads/build-s-mu2000" "$GITHUB_SHA:refs/tags/build-s-mu2000"

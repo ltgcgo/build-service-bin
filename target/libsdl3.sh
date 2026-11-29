@@ -37,7 +37,7 @@ function build_triple {
 	local tripleLLVM="${archLLVM}-${os}-${abi}"
 
 	rm -rf "dist-${tripleLTGC}" 2>/dev/null
-	rm -rf "tree-${tripleLTGC}" 2>/dev/null
+	rm -rf "dep-${tripleLTGC}" 2>/dev/null
 
 	#CC="zig cc -target ${tripleLLVM}" \
 	#CXX="zig c++ -target ${tripleLLVM}" \
@@ -47,9 +47,10 @@ function build_triple {
 		-DCMAKE_ASM_COMPILER="$(command -v zig)" \
 		-DCMAKE_ASM_COMPILER_ARG1="cc -target ${tripleLLVM}" \
 		-DCMAKE_BUILD_TYPE=Release \
-		-DCMAKE_INSTALL_PREFIX="$PWD/tree-${tripleLTGC}" \
+		-DCMAKE_INSTALL_PREFIX="$PWD/dep-${tripleLTGC}" \
 		-DCMAKE_POSITION_INDEPENDENT_CODE=ON \
 		-DSDL_INSTALL=ON \
+		-DSDL_RELOCATABLE=ON \
 		-DSDL_SHARED=ON \
 		-DSDL_STATIC=ON \
 		-DSDL_DBUS=ON \
@@ -70,7 +71,7 @@ function build_triple {
 	cmake --build "dist-${tripleLTGC}" --target all --parallel
 	cmake --install "dist-${tripleLTGC}"
 
-	cd "tree-${tripleLTGC}"
+	cd "dep-${tripleLTGC}"
 	zip -r9 "../dist/libsdl3-${tripleLTGC}.zip" .
 	ls -lh "../dist/libsdl3-${tripleLTGC}.zip"
 	cd ..

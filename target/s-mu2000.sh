@@ -24,6 +24,22 @@ function build_triple {
 	rm -rf "dist-${tripleLTGC}" 2>/dev/null
 	rm -rf "tree-${tripleLTGC}" 2>/dev/null
 
+	local DEP_SDL_NAME="dep-libsdl3-${os}-${archLTGC}-${abi}"
+	mkdir -p "$DEP_SDL_NAME"
+	cd "$DEP_SDL_NAME"
+	curl -Lo "libsdl3-dev.zip" "https://github.com/ltgcgo/build-service-bin/releases/download/build-libsdl3/libsdl3-${archLTGC}-${os}-${abi}.zip"
+	unzip "libsdl3-dev.zip" && rm "libsdl3-dev.zip"
+	cd ..
+	tree "${DEP_SDL_NAME}"
+
+	local DEP_SDL_ROOT="${PWD}/${DEP_SDL_NAME}"
+	local DEP_SDL_PCONF="$(find "$DEP_SDL_ROOT" -name sdl3.pc -print -quit)"
+	export PKG_CONFIG_PATH="$(dirname "$DEP_SDL_PCONF")${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+	echo "$PKG_CONFIG_PATH"
+
+	pkg-config --variable=prefix sdl3
+	pkg-config --cflags --libs sdl3
+
 	#CC="zig cc -target ${tripleLLVM}" \
 	#CXX="zig c++ -target ${tripleLLVM}" \
 	CC="zig cc" \
@@ -31,33 +47,15 @@ function build_triple {
 	cmake -S . -B "dist-${tripleLTGC}" \
 		-DCMAKE_ASM_COMPILER="$(command -v zig)" \
 		-DCMAKE_ASM_COMPILER_ARG1="cc -target ${tripleLLVM}" \
-		-DCMAKE_BUILD_TYPE=Release \
-		-DCMAKE_INSTALL_PREFIX="$PWD/tree-${tripleLTGC}" \
-		-DCMAKE_POSITION_INDEPENDENT_CODE=ON \
-		-DSDL_INSTALL=ON \
-		-DSDL_SHARED=ON \
-		-DSDL_STATIC=ON \
-		-DSDL_DBUS=ON \
-		-DSDL_IBUS=ON \
-		-DSDL_KMSDRM=ON \
-		-DSDL_LIBUDEV=ON \
-		-DSDL_LIBURING=ON \
-		-DSDL_OPENGL=ON \
-		-DSDL_SNDIO=ON \
-		-DSDL_ALSA=ON \
-		-DSDL_PULSEAUDIO=ON \
-		-DSDL_JACK=ON \
-		-DSDL_PIPEWIRE=OFF \
-		-DSDL_X11=ON \
-		-DSDL_WAYLAND=OFF \
-		-DSDL_WAYLAND_LIBDECOR=OFF
+		-DCMAKE_BUILD_TYPE=Release
 
-	cmake --build "dist-${tripleLTGC}" --target all --parallel
-	cmake --install "dist-${tripleLTGC}"
+	cmake --build "dist-${tripleLTGC}" --target gui --parallel
+	cmake --build "dist-${tripleLTGC}" --target S-MU2000-vst3 S-MU2000-clap --parallel
 
-	cd "tree-${tripleLTGC}"
-	zip -r9 "../dist/libsdl3-${tripleLTGC}.zip" .
-	ls -lh "../dist/libsdl3-${tripleLTGC}.zip"
+	cd "dist-${tripleLTGC}"
+	tree .
+	zip -r9 "../dist/s-mu2000-${tripleLTGC}.zip" "S-MU2000.clap" "S-MU2000.vst3" "gui" "libsmu2000_core.a"
+	ls -lh "../dist/s-mu2000-${tripleLTGC}.zip"
 	cd ..
 }
 
@@ -67,8 +65,6 @@ if [ ! -d "source" ]; then
 	git clone https://github.com/tarboh/S-MU2000.git source
 fi
 cd source
-# Follows Debian 13
-git checkout release-3.2.10
 mkdir -p dist
 build_triple $1 $2 $3 $4 $5
 mv -v dist/* ../build/

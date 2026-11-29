@@ -7,7 +7,7 @@ function init {
 	#sudo dpkg --add-architecture riscv64
 	sudo apt update
 	sudo apt install -y --no-install-recommends tree cmake pkg-config
-	sudo apt install -y --no-install-recommends libx11-dev libxcursor-dev libxext-dev libxfixes-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxtst-dev libxkbcommon-dev
+	sudo apt install -y --no-install-recommends libx11-dev libxcursor-dev libxext-dev libxfixes-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev
 	sudo apt install -y --no-install-recommends libasound2-dev libaudio-dev libjack-jackd2-dev libpulse-dev libsndio-dev
 	sudo apt install -y --no-install-recommends libegl1-mesa-dev libgl1-mesa-dev libgles2-mesa-dev
 	sudo apt install -y --no-install-recommends libdbus-1-dev libdrm-dev libgbm-dev libibus-1.0-dev libudev-dev liburing-dev
@@ -35,14 +35,24 @@ function build_triple {
 	local abi=$5
 	local tripleLTGC="${archLTGC}-${os}-${abi}"
 	local tripleLLVM="${archLLVM}-${os}-${abi}"
+	local archOpti=""
+
+	case "$archLTGC" in
+		amd64)
+			archOpti="-mcpu=x86_64_v2"
+			;;
+		arm64)
+			archOpti="-mcpu=generic+v8_2a"
+			;;
+	esac
 
 	rm -rf "dist-${tripleLTGC}" 2>/dev/null
 	rm -rf "dep-${tripleLTGC}" 2>/dev/null
 
 	#CC="zig cc -target ${tripleLLVM}" \
 	#CXX="zig c++ -target ${tripleLLVM}" \
-	CC="zig cc" \
-	CXX="zig c++" \
+	CC="zig cc ${archOpti}" \
+	CXX="zig c++ ${archOpti}" \
 	cmake -S . -B "dist-${tripleLTGC}" \
 		-DCMAKE_ASM_COMPILER="$(command -v zig)" \
 		-DCMAKE_ASM_COMPILER_ARG1="cc -target ${tripleLLVM}" \
@@ -65,7 +75,7 @@ function build_triple {
 		-DSDL_JACK=ON \
 		-DSDL_PIPEWIRE=OFF \
 		-DSDL_X11=ON \
-		-DSDL_WAYLAND=OFF \
+		-DSDL_WAYLAND=ON \
 		-DSDL_WAYLAND_LIBDECOR=OFF
 
 	cmake --build "dist-${tripleLTGC}" --target all --parallel

@@ -39,6 +39,8 @@ function build_triple {
 	pkg-config --variable=prefix sdl3
 	pkg-config --cflags --libs sdl3
 
+	sed -i 's|third_party/imgui/backends/imgui_impl_sdlrenderer3.cpp|third_party/imgui/backends/imgui_impl_sdlgpu3.cpp|' CMakeLists.txt
+
 	#CC="zig cc -target ${tripleLLVM}" \
 	#CXX="zig c++ -target ${tripleLLVM}" \
 	CC="zig cc" \

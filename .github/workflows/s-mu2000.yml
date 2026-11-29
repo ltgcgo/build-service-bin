@@ -99,7 +99,7 @@ jobs:
           prerelease: true
           removeArtifacts: true
           replacesArtifacts: true
-          name: "s-mu2000"
+          name: "S-MU2000 (tarboh)"
           tag: "build-s-mu2000"
       - name: Prevent retracted GitHub releases
         run: git push --force origin "$GITHUB_SHA:refs/heads/build-s-mu2000" "$GITHUB_SHA:refs/tags/build-s-mu2000"

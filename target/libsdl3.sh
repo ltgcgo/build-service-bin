@@ -72,7 +72,7 @@ function build_triple {
 	cmake --install "dist-${tripleLTGC}"
 
 	cd "dep-${tripleLTGC}"
-	zip -r9 "../dist/libsdl3-${tripleLTGC}.zip" .
+	zip -r7 "../dist/libsdl3-${tripleLTGC}.zip" .
 	ls -lh "../dist/libsdl3-${tripleLTGC}.zip"
 	cd ..
 }

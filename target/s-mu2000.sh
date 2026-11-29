@@ -28,9 +28,8 @@ function build_triple {
 	mkdir -p "$DEP_SDL_NAME"
 	cd "$DEP_SDL_NAME"
 	curl -Lo "libsdl3-dev.zip" "https://github.com/ltgcgo/build-service-bin/releases/download/build-libsdl3/libsdl3-${archLTGC}-${os}-${abi}.zip"
-	unzip "libsdl3-dev.zip" && rm "libsdl3-dev.zip"
+	unzip -qq "libsdl3-dev.zip" && rm "libsdl3-dev.zip"
 	cd ..
-	tree "${DEP_SDL_NAME}"
 
 	local DEP_SDL_ROOT="${PWD}/${DEP_SDL_NAME}"
 	local DEP_SDL_PCONF="$(find "$DEP_SDL_ROOT" -name sdl3.pc -print -quit)"
@@ -54,8 +53,9 @@ function build_triple {
 
 	cd "dist-${tripleLTGC}"
 	tree .
-	zip -r9 "../dist/s-mu2000-${tripleLTGC}.zip" "S-MU2000.clap" "S-MU2000.vst3" "gui" "libsmu2000_core.a"
-	ls -lh "../dist/s-mu2000-${tripleLTGC}.zip"
+	zip -r7 "../dist/smu2000-gui-${tripleLTGC}.zip" "gui" "libsmu2000_core.a"
+	zip -r7 "../dist/smu2000-plugins-${tripleLTGC}.zip" "S-MU2000.clap" "S-MU2000.vst3" "libsmu2000_core.a"
+	ls -lh "../dist/smu2000-${tripleLTGC}.zip"
 	cd ..
 }
 

@@ -2,3 +2,24 @@
 ⛏ Repository for building customized multi-arch binaries.
 
 Used to generate multi-architecture executable binaries for multiple platforms.
+
+## Offloaded binaries
+This is a list of binaries having compilation offloaded elsewhere.
+### Caddy
+- [Linux `amd64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-offload/caddy-linux-amd64.br)
+- [Linux `arm64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-offload/caddy-linux-arm64.br)
+- [Windows `amd64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-offload/caddy-windows-amd64.exe.br)
+- [Windows `arm64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-offload/caddy-windows-arm64.exe.br)
+
+## Compiled binaries
+### `libsdl3-dev`
+The feature set matches the development package in Debian stable, with PipeWire and Wayland support explicitly removed.
+
+### Txiki.js
+FFI support is currently absent.
+- [Linux glibc `amd64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-txiki/tjs-amd64-linux-gnu.br)
+- [Linux musl `amd64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-txiki/tjs-amd64-linux-musl.br)
+- [Linux glibc `arm64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-txiki/tjs-arm64-linux-gnu.br)
+- [Linux musl `arm64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-txiki/tjs-arm64-linux-musl.br)
+- [Linux glibc `riscv64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-txiki/tjs-riscv64-linux-gnu.br)
+- [Linux musl `riscv64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-txiki/tjs-riscv64-linux-musl.br)

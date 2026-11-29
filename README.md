@@ -17,6 +17,14 @@ The feature set matches the development package in Debian stable, with PipeWire 
 - [Linux glibc `amd64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-libsdl3/libsdl3-amd64-linux-gnu.zip)
 - [Linux glibc `arm64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-libsdl3/libsdl3-arm64-linux-gnu.zip)
 
+### S-MU2000
+- Standalone GUI application
+  - [Linux glibc `amd64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-s-mu2000/smu2000-gui-amd64-linux-gnu.zip)
+  - [Linux glibc `arm64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-s-mu2000/smu2000-gui-arm64-linux-gnu.zip)
+- VST3 and CLAP plugins
+  - [Linux glibc `amd64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-s-mu2000/smu2000-plugins-amd64-linux-gnu.zip)
+  - [Linux glibc `arm64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-s-mu2000/smu2000-plugins-arm64-linux-gnu.zip)
+
 ### Txiki.js
 FFI support is currently absent.
 - [Linux glibc `amd64`](https://github.com/ltgcgo/build-service-bin/releases/download/build-txiki/tjs-amd64-linux-gnu.br)

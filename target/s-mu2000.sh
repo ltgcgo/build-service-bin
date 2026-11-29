@@ -46,7 +46,8 @@ function build_triple {
 	cmake -S . -B "dist-${tripleLTGC}" \
 		-DCMAKE_ASM_COMPILER="$(command -v zig)" \
 		-DCMAKE_ASM_COMPILER_ARG1="cc -target ${tripleLLVM}" \
-		-DCMAKE_BUILD_TYPE=Release
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_EXE_LINKER_FLAGS="-L${DEP_SDL_ROOT}/lib -Wl,-rpath,${DEP_SDL_ROOT}/lib"
 
 	cmake --build "dist-${tripleLTGC}" --target gui --parallel
 	cmake --build "dist-${tripleLTGC}" --target S-MU2000-vst3 S-MU2000-clap --parallel

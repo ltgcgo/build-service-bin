@@ -3,7 +3,9 @@ function init {
 	#sudo apt install -y build-essential
 	# Zig is installed via GitHub Actions
 	sudo apt install -y --no-install-recommends tree cmake pkgconfig
-	sudo apt install -y --no-install-recommends libsdl3-dev
+	sudo apt install -y --no-install-recommends libx11-dev libxcursor-dev libxext-dev libxfixes-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxtst-dev
+	sudo apt install -y --no-install-recommends libasound2-dev libjack-jackd2-dev libpulse-dev libsndio-dev
+	sudo apt install -y --no-install-recommends libdbus-1-dev libdrm-dev libgbm-dev libgl1-mesa-dev libibus-1.0-dev libudev-dev liburing-dev
 }
 
 function build_triple {
@@ -28,6 +30,15 @@ function build_triple {
 		-DCMAKE_ASM_COMPILER_ARG1="cc -target ${tripleLLVM}" \
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_INSTALL_PREFIX="$PWD/tree-${tripleLTGC}" \
+		-DSDL_INSTALL=ON \
+		-DSDL_DBUS=ON \
+		-DSDL_IBUS=ON \
+		-DSDL_KMSDRM=ON \
+		-DSDL_LIBUDEV=ON \
+		-DSDL_LIBURING=ON \
+		-DSDL_OPENGL=ON \
+		-DSDL_SNDIO=ON \
+		-DSDL_ALSA=ON \
 		-DSDL_PULSEAUDIO=ON \
 		-DSDL_JACK=ON \
 		-DSDL_PIPEWIRE=OFF \

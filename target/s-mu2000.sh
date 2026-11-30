@@ -65,11 +65,12 @@ function build_triple {
 	cmake --build "dist-${tripleLTGC}" --target S-MU2000-vst3 S-MU2000-clap --parallel
 
 	cp -r "${DEP_SDL_ROOT}/lib" "dist-${tripleLTGC}"
+	cp -r "../blob/s-mu2000/"* "dist-${tripleLTGC}"
 	cd "dist-${tripleLTGC}"
 	tree .
-	zip -r7 "../dist/smu2000-gui-${tripleLTGC}.zip" "lib" "gui" "libsmu2000_core.a"
+	zip -r7 "../dist/smu2000-gui-${tripleLTGC}.zip" "lib" "gui" "libsmu2000_core.a" "s-mu2000"
 	zip -r7 "../dist/smu2000-plugins-${tripleLTGC}.zip" "lib" "S-MU2000.clap" "S-MU2000.vst3" "libsmu2000_core.a"
-	ls -lh "../dist/smu2000-${tripleLTGC}.zip"
+	ls -lh "../dist/smu2000-gui-${tripleLTGC}.zip" "../dist/smu2000-plugins-${tripleLTGC}.zip"
 	cd ..
 }
 

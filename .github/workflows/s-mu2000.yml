@@ -8,6 +8,7 @@ on:
       - ".github/workflows/s-mu2000.yml"
       - "sh/**"
       - "target/s-mu2000.sh"
+      - "blob/s-mu2000/**"
 
   workflow_dispatch:
 
